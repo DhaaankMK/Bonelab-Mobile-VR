@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using FlatPlayer;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace BonelabMobileVR
 {
@@ -70,6 +71,52 @@ namespace BonelabMobileVR
             return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
         }
 
+        private static int _mouseFrame = -1;
+
+        private static bool Hybrid
+        {
+            get { return ModSettings.HybridMode.Value && GyroEnabled && Core.HasSignal; }
+        }
+
+        /// <summary>Modo hibrido (F10): giroscopio + mouse, lido direto do mouse (nao depende do FlatPlayer).</summary>
+        private static Vector2 HybridLook(Vector2 current)
+        {
+            Core.RefreshPose();
+            Vector2 gyro = new Vector2(Core.HeadYaw, Core.HeadPitch);
+
+            if (!_wasActive)
+            {
+                _manual = _zeroManual ? Vector2.zero : current - gyro;
+                _zeroManual = false;
+                _wasActive = true;
+            }
+
+            Mouse mouse = Mouse.current;
+            // Segurando X ou C o mouse mexe as maos, entao a camera fica so com a cabeca
+            if (mouse != null && _mouseFrame != Time.frameCount && !Input.GetKey(KeyCode.X) && !Input.GetKey(KeyCode.C))
+            {
+                _mouseFrame = Time.frameCount;
+                Vector2 d = mouse.delta.ReadValue();
+                _manual += d * ModSettings.MouseSensitivity.Value;
+            }
+
+            Vector2 look = gyro + _manual;
+            look.y = Mathf.Clamp(look.y, -87f, 87f);
+            _manual.y = look.y - gyro.y;
+            _lastApplied = gyro;
+            return look;
+        }
+
+        private static void WriteHybrid(Vector2 look)
+        {
+            var hmd = FlatBooter.XRHmd;
+            if (hmd == null) return;
+            Quaternion q = Compose(look);
+            if (ModSettings.EnableRoll.Value) q = q * Quaternion.AngleAxis(Core.HeadRoll, Vector3.forward);
+            hmd._rotation = q;
+            _hasRollWritten = false;
+        }
+
         // ___cameraLastRotation = campo privado do FlatBooter (Harmony injeta pelo nome)
         public static void Prefix(ref Vector2 ___cameraLastRotation)
         {
@@ -78,6 +125,12 @@ namespace BonelabMobileVR
             if (!GyroEnabled || !Core.HasSignal)
             {
                 _wasActive = false;
+                return;
+            }
+
+            if (Hybrid)
+            {
+                ___cameraLastRotation = HybridLook(___cameraLastRotation);
                 return;
             }
 
@@ -106,6 +159,12 @@ namespace BonelabMobileVR
             if (!GyroEnabled || !Core.HasSignal)
             {
                 _hasRollWritten = false;
+                return;
+            }
+
+            if (Hybrid)
+            {
+                WriteHybrid(___cameraLastRotation);
                 return;
             }
 
@@ -158,6 +217,18 @@ namespace BonelabMobileVR
         /// </summary>
         public static void ApplyDirect()
         {
+            if (Hybrid)
+            {
+                Vector2 current = _manual + _lastApplied;
+                if (!_wasActive && FlatBooter.XRHmd != null)
+                {
+                    Vector3 a = FlatBooter.XRHmd._rotation.eulerAngles;
+                    current = new Vector2(a.y, a.x > 180f ? 360f - a.x : -a.x);
+                }
+                WriteHybrid(HybridLook(current));
+                return;
+            }
+
             if (!GyroEnabled || !Core.HasSignal || !ModSettings.HandsFreeGyro.Value) return;
             if (LastFlowFrame == Time.frameCount) return;
 

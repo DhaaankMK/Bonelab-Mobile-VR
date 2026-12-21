@@ -65,6 +65,8 @@ namespace BonelabMobileVR
         public static MelonPreferences_Entry<bool> HandsFreeGyro;
         public static MelonPreferences_Entry<bool> FingerMirror;
         public static MelonPreferences_Entry<string> ReconnectKey;
+        public static MelonPreferences_Entry<bool> HybridMode;
+        public static MelonPreferences_Entry<float> MouseSensitivity;
         public static MelonPreferences_Entry<bool> DistortionEnabled;
         public static MelonPreferences_Entry<float> DistortionK;
 
@@ -126,6 +128,8 @@ namespace BonelabMobileVR
             HandsFreeGyro = Cat.CreateEntry("HandsFreeGyro", true);
             FingerMirror = Cat.CreateEntry("FingerMirror", true);
             ReconnectKey = Cat.CreateEntry("ReconnectKey", "F10");
+            HybridMode = Cat.CreateEntry("HybridMode", false);
+            MouseSensitivity = Cat.CreateEntry("MouseSensitivity", 0.1f);
             DistortionEnabled = Cat.CreateEntry("DistortionEnabled", true);
             EyeScale = Cat.CreateEntry("EyeScale", 1f);
             VerticalMargin = Cat.CreateEntry("VerticalMargin", 0f);

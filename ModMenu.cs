@@ -259,6 +259,11 @@ namespace BonelabMobileVR
                 ModSettings.Save();
             });
 
+            trk.CreateFloat("Sensibilidade do mouse (hibrido)", Color.white, ModSettings.MouseSensitivity.Value, 0.01f, 0.01f, 1f, (v) =>
+            {
+                ModSettings.MouseSensitivity.Value = v;
+                ModSettings.Save();
+            });
             trk.CreateBool("Giroscopio com maos livres (X/C)", Color.white, ModSettings.HandsFreeGyro.Value, (v) =>
             {
                 ModSettings.HandsFreeGyro.Value = v;

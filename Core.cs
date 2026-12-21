@@ -3,7 +3,7 @@ using MelonLoader;
 using UnityEngine;
 using BonelabMobileVR.HandTracking;
 
-[assembly: MelonInfo(typeof(BonelabMobileVR.Core), "BonelabMobileVR", "0.3.0", "DhaaankMK")]
+[assembly: MelonInfo(typeof(BonelabMobileVR.Core), "BonelabMobileVR", "1.0.0", "DhaaankMK")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
 
 namespace BonelabMobileVR
@@ -101,7 +101,7 @@ namespace BonelabMobileVR
             }
         }
 
-        /// <summary>F10: fecha e reabre as portas, esquecendo a sessao anterior do celular.</summary>
+        /// <summary>Ao ligar o modo hibrido (F10): fecha e reabre as portas, esquecendo a sessao anterior do celular.</summary>
         private void Reconnect()
         {
             LoggerInstance.Msg("Reconectando com o celular...");
@@ -192,7 +192,14 @@ namespace BonelabMobileVR
             if (_hands != null && _hands.Active) _hands.Tick();
             FingerMirror.Tick(_hands);
 
-            if (KeyPressed(_reconnectCode)) Reconnect();
+            if (KeyPressed(_reconnectCode))
+            {
+                ModSettings.HybridMode.Value = !ModSettings.HybridMode.Value;
+                ModSettings.Save();
+                LoggerInstance.Msg("Modo hibrido (cabeca + mouse) " + (ModSettings.HybridMode.Value ? "LIGADO" : "DESLIGADO"));
+                if (ModSettings.HybridMode.Value) Reconnect();
+                else HeadController.Rebase();
+            }
 
             if (_udp == null || _tracker == null) return;
 
