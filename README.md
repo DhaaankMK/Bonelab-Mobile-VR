@@ -17,7 +17,7 @@
 Para usar o **BonelabMobileVR**, você precisa de 3 peças: o **Sunshine** (PC), o **Moonlight** (Celular) e o pacote do **Release** deste repositório.
 
 ### 1. Instale o Sunshine (no PC)
-* Baixe a versão mais recente aqui: **[Sunshine Releases (GitHub)](https://github.com/SunshineStream/Sunshine/releases)**
+* Baixe a versão mais recente aqui: **[Sunshine Releases (GitHub)](https://github.com/LizardByte/Sunshine/releases)**
 * Instale, abra o painel do Sunshine no navegador e configure seu usuário/senha.
 * Deixe o serviço aberto em **1080p**.
 
@@ -43,7 +43,7 @@ Em vez de exigir um headset VR dedicado, o PC renderiza o jogo e transmite a ima
 * Renderização **Side-by-Side (SBS)** com distorção e máscara de lente ajustáveis em tempo real.
 * Suporte a **controle pelo mouse**, **Head Tracking** (via giroscópio do app Android) e **Modo Híbrido** (`F10`).
 * Reconexão simplificada do aplicativo mobile com o PC.
-* **Hand Tracking** (gestos/poses) em modo experimental.
+* 🧪 **Hand Tracking (EXPERIMENTAL)**: os dedos do personagem imitam os seus (`F7`).
 
 ---
 
@@ -66,9 +66,23 @@ Em vez de exigir um headset VR dedicado, o PC renderiza o jogo e transmite a ima
 
 | Tecla | Função |
 | :---: | :--- |
+| **`F7`** | 🧪 *(Experimental)* Liga/desliga o **Hand Tracking** |
 | **`F8`** | Centraliza a câmera |
-| **`F9`** | Alterna entre controle pelo **Mouse** e **Head Tracking (VR)** |
+| **`F9`** | Alterna entre controle pelo **Mouse** e **Head Tracking (VR)** (o Head Tracking já começa ligado) |
 | **`F10`** | *(Experimental)* Ativa o **Modo Híbrido** (mouse + movimento da cabeça juntos) |
+
+---
+
+## 🧪 Hand Tracking (EXPERIMENTAL)
+
+> [!WARNING]
+> O Hand Tracking é **experimental**: pode falhar, reconhecer gestos errados ou não funcionar em todos os aparelhos.
+
+1. No app, ligue o envio das mãos na aba **Mãos** e permita o uso da câmera.
+2. No jogo, aperte **`F7`** (aperte de novo para desligar).
+3. Deixe a mão inteira visível para a câmera, com boa iluminação.
+
+Ele imita os **dedos**, não a posição da mão. Alguns gestos também acionam teclas e cliques do mouse.
 
 ---
 
@@ -95,7 +109,22 @@ No menu **Lentes (ajuste fino)** dentro do jogo:
 
 * **Downloads automáticos no Fusion:** Se o seu jogo começar a baixar muitos mods sozinho e encher o SSD, vá em `Fusion -> Settings -> Downloading`, desmarque **Download Spawnables**, deixe **Keep Downloaded Mods** desmarcado e reduza os limites de `Max File Size` e `Max Level Size`.
 * **Mapas escuros:** Alguns cenários ficam mais escuros na tela do celular do que no monitor — aumente o brilho do celular e desative filtros de modo noturno.
-* **Hand Tracking:** Recurso experimental; o reconhecimento de gestos pode variar conforme a iluminação do ambiente.
+* **App não encontra o PC:** confira se os dois estão na mesma rede e permita o **BONELAB** no Firewall do Windows (rede privada).
+
+---
+
+## 🔒 Licença (DUMP-L)
+
+Este projeto é **protegido pela DhaaankMK Proprietary License (DUMP-L)**. Ele **não é open source**: o código fica visível **apenas para análise**.
+
+| ✅ Você pode | ❌ Você não pode |
+| :--- | :--- |
+| Ler e analisar o código | Modificar ou criar versões derivadas |
+| Baixar e usar o mod e o app para uso pessoal | Reivindicar como seu ou republicar em outro nome |
+| | Remover os créditos |
+| | Vender ou monetizar |
+
+Leia os termos completos no arquivo [LICENSE](LICENSE). © 2026 DhaaankMK. Todos os direitos reservados.
 
 ---
 
