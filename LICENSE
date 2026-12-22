@@ -22,6 +22,8 @@ CLÁUSULA SEGUNDA: DAS PERMISSÕES DE USO (O QUE É AUTORIZADO)
 2.1. Fica permitido ao USUÁRIO o download, a instalação e a execução local do SOFTWARE em dispositivos de sua propriedade ou controle estrito, exclusivamente para fins educacionais, de teste pessoal ou entretenimento.
 2.2. Fica permitido o uso de ferramentas geradas pelo SOFTWARE (como compiladores de arquivos de texto ou artefatos de IA) estritamente para aplicações pessoais, desde que os produtos resultantes não violem as restrições de autoria descritas na Cláusula Terceira.
 
+2.3. O código-fonte é disponibilizado publicamente apenas para leitura e análise. Essa visibilidade não torna o SOFTWARE de código aberto (open source) e não autoriza modificá-lo, redistribuí-lo ou reivindicar sua autoria.
+
 ----------------------------------------------------------------------------------------
 CLÁUSULA TERCEIRA: DAS PROIBIÇÕES ABSOLUTAS (O QUE É VEDADO)
 ----------------------------------------------------------------------------------------
@@ -34,7 +36,7 @@ CLÁUSULA TERCEIRA: DAS PROIBIÇÕES ABSOLUTAS (O QUE É VEDADO)
 CLÁUSULA QUARTA: DA ISENÇÃO TOTAL DE RESPONSABILIDADE ("AS-IS")
 ----------------------------------------------------------------------------------------
 4.1. O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" (AS-IS), SEM GARANTIAS DE QUALQUER TIPO, SEJA EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO A, GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO PARA UM PROPÓSITO ESPECÍFICO, DESEMPENHO OU NÃO VIOLAÇÃO.
-4.2. EM NENHUMA HIPÓTESE O AUTOR (DHAANKMK) SERÁ RESPONSABILIZADO POR QUAISQUER DANOS DIRETOS, INDIRETOS, INCIDENTAIS, ESPECIAIS, PUNITIVOS OU CONSEQUENCIAIS (INCLUINDO, MAS NÃO SE LIMITANDO A, PERDA DE LUCROS, INTERRUPÇÃO DE NEGÓCIOS, PERDA DE DADOS, CORRUPÇÃO DE ARQUIVOS, FALHAS DE SISTEMA, DANOS A HARDWARE OU SOFTWARE, OU QUAISQUER OUTROS PREJUÍZOS PECUNIÁRIOS OU MORAIS) DECORRENTES DO USO, DA IMPOSSIBILIDADE DE USO, DA EXECUÇÃO, DA MÁ COMPILAÇÃO OU DE FALHAS OPERACIONAIS DESTE SOFTWARE.
+4.2. EM NENHUMA HIPÓTESE O AUTOR (DhaaankMK) SERÁ RESPONSABILIZADO POR QUAISQUER DANOS DIRETOS, INDIRETOS, INCIDENTAIS, ESPECIAIS, PUNITIVOS OU CONSEQUENCIAIS (INCLUINDO, MAS NÃO SE LIMITANDO A, PERDA DE LUCROS, INTERRUPÇÃO DE NEGÓCIOS, PERDA DE DADOS, CORRUPÇÃO DE ARQUIVOS, FALHAS DE SISTEMA, DANOS A HARDWARE OU SOFTWARE, OU QUAISQUER OUTROS PREJUÍZOS PECUNIÁRIOS OU MORAIS) DECORRENTES DO USO, DA IMPOSSIBILIDADE DE USO, DA EXECUÇÃO, DA MÁ COMPILAÇÃO OU DE FALHAS OPERACIONAIS DESTE SOFTWARE.
 4.3. O USUÁRIO assume integral, exclusiva e irrestrita responsabilidade por todos e quaisquer riscos, danos ou consequências advindos da utilização do SOFTWARE, eximindo o autor de qualquer culpa civil ou criminal.
 
 ----------------------------------------------------------------------------------------
