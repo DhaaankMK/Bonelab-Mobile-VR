@@ -195,6 +195,13 @@ namespace BonelabMobileVR.HandTracking
 
         private void Handle(byte[] d, int length, double arrival)
         {
+            if (Uvr1.Is(d, length))
+            {
+                byte[] old = Uvr1.HandsToBmh1(d, length);
+                if (old == null) { Reject(length, "pacote UVR1 de maos invalido"); return; }
+                d = old;
+                length = old.Length;
+            }
             if (length < HeaderSize) { Reject(length, "pacote menor que o cabecalho"); return; }
             if (d[0] != (byte)'B' || d[1] != (byte)'M' || d[2] != (byte)'H' || d[3] != (byte)'1') { Reject(length, "assinatura BMH1 ausente"); return; }
 
