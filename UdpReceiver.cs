@@ -234,6 +234,7 @@ namespace BonelabMobileVR
         /// <summary>BMVD (busca/ping, responde BMVA) e BMVC (comando). Retorna true se o pacote era um deles.</summary>
         private bool HandleControl(byte[] d, int length, EndPoint remote)
         {
+            if (Uvr1.Is(d, length)) { HandleUvr1(d, length, remote); return true; }
             if (length < 5 || d[0] != (byte)'B' || d[1] != (byte)'M' || d[2] != (byte)'V') return false;
 
             if (d[3] == (byte)'C')
@@ -259,6 +260,41 @@ namespace BonelabMobileVR
         }
 
         public int HandPort = 4243;
+
+        // Protocolo UVR1 (app DhaaankMK-VR): pose, comando e busca do PC.
+        private void HandleUvr1(byte[] d, int length, EndPoint remote)
+        {
+            int type = d[5];
+            if (type == 1 && length >= Uvr1.Header + 40)
+            {
+                byte[] v2 = new byte[V2Size];
+                Array.Copy(d, 8, v2, 4, 4);                // sequencia
+                Array.Copy(d, 16, v2, 8, 8);               // tempo do celular
+                Array.Copy(d, Uvr1.Header, v2, 16, 16);    // quaternion
+                v2[32] = (byte)(d[25] & 1);                // paisagem invertida
+                HandleV2(v2, Now());
+            }
+            else if (type == 3 && length > Uvr1.Header)
+            {
+                if (d[Uvr1.Header] == 1) _recenterRequested = true;
+            }
+            else if (type == 4 && length >= Uvr1.Header)
+            {
+                byte[] name = System.Text.Encoding.UTF8.GetBytes(Environment.MachineName);
+                int n = Math.Min(name.Length, 64);
+                int h = Uvr1.Header;
+                byte[] r = new byte[h + 6 + n];
+                Array.Copy(d, 0, r, 0, 24);                // assinatura, sessao, id e tempo ecoados
+                r[5] = 5;
+                BitConverter.GetBytes((ushort)(6 + n)).CopyTo(r, 6);
+                BitConverter.GetBytes((ushort)_port).CopyTo(r, h);
+                BitConverter.GetBytes((ushort)HandPort).CopyTo(r, h + 2);
+                r[h + 4] = (byte)(HandsOn ? 3 : 1);
+                r[h + 5] = (byte)n;
+                Array.Copy(name, 0, r, h + 6, n);
+                _socket.SendTo(r, remote);
+            }
+        }
 
         private void HandlePacket(byte[] data, int length, double arrival)
         {
