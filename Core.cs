@@ -3,7 +3,7 @@ using MelonLoader;
 using UnityEngine;
 using BonelabMobileVR.HandTracking;
 
-[assembly: MelonInfo(typeof(BonelabMobileVR.Core), "BonelabMobileVR", "1.0.0", "DhaaankMK")]
+[assembly: MelonInfo(typeof(BonelabMobileVR.Core), "BonelabMobileVR", "1.5.0", "DhaaankMK")]
 [assembly: MelonGame("Stress Level Zero", "BONELAB")]
 
 namespace BonelabMobileVR
