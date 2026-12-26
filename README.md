@@ -26,10 +26,10 @@ Para usar o **BonelabMobileVR**, você precisa de 3 peças: o **Sunshine** (PC),
 * Conecte o celular no **mesmo Wi-Fi** do PC e faça o pareamento com o código PIN que aparecer na tela.
 * **Dica de ouro (sem barras pretas em telas 20:9):** nas configurações do Moonlight, defina a **Resolução para `1080p`** (evite resolução nativa esticada como `2392x1080`) e ative **Esticar vídeo para tela cheia** (*Stretch video to full screen*).
 
-### 3. Baixe o Release (V1.0.0)
+### 3. Baixe o Release (V1.5.0)
 No arquivo `.zip` do nosso Release você encontrará:
 * **`Mods/`** → contém o arquivo `BonelabMobileVR.dll` (copie para a pasta `Mods` do seu **BONELAB**).
-* **`Mobile/`** → contém o nosso `.apk` do aplicativo **BonelabMobileVR** *(opcional — instale no Android se quiser usar o giroscópio do celular para virar a cabeça)*.
+* **`Mobile/`** → contém o nosso `.apk` do aplicativo **DhaaankMK-VR** *(opcional — instale no Android se quiser usar o giroscópio do celular para virar a cabeça)*.
 
 ---
 
@@ -58,7 +58,7 @@ Em vez de exigir um headset VR dedicado, o PC renderiza o jogo e transmite a ima
 
 ### Celular (Android)
 * **Moonlight** (Google Play Store)
-* **APK BonelabMobileVR** *(incluído na pasta `Mobile/` do Release — opcional)*
+* **APK DhaaankMK-VR** *(incluído na pasta `Mobile/` do Release — opcional)*
 
 ---
 
