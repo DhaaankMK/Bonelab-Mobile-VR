@@ -4,7 +4,7 @@
 
 **Jogue BONELAB em VR mobile usando seu PC, FlatPlayer e seu celular.**
 
-![Version](https://img.shields.io/badge/version-v1.0.0-00e5ff?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.5.0-00e5ff?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-PC%20%7C%20Android-111827?style=for-the-badge)
 ![Author](https://img.shields.io/badge/by-DhaaankMK-00e5ff?style=for-the-badge)
 
